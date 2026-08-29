@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Tarun Jadon - 3rd-semester B.Tech Computer Science student specializing in C++, DSA, Web Development, and Backend Development.">
+  <title>Tarun Jadon | Portfolio</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- FOUC Prevention for Theme Mode -->
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Background Animated Gradient & Glow Spheres -->
+  <div class="bg-glow-container" aria-hidden="true">
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+    <div class="glow-sphere glow-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>TJ<span class="logo-slash"> /</span><span class="logo-bracket">&gt;</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about" class="nav-link"><i class="fa-regular fa-user"></i> About</a>
+        <a href="#goals" class="nav-link"><i class="fa-solid fa-bullseye"></i> Goals</a>
+        <a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> Skills</a>
+        <a href="#projects" class="nav-link"><i class="fa-solid fa-cubes"></i> Projects</a>
+        <a href="#contact" class="nav-link"><i class="fa-regular fa-paper-plane"></i> Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+        <button class="btn btn-outline btn-sm modal-trigger" data-target="resume-modal">
+          <i class="fa-solid fa-file-arrow-down"></i> Resume
+        </button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="badge animate-on-scroll">
+          <span class="pulse-dot"></span> 3rd-Semester B.Tech Computer Science Student
+        </div>
+        
+        <h1 class="hero-title animate-on-scroll">
+          Hello, I'm <span class="text-gradient">Tarun Jadon</span>
+        </h1>
+        
+        <p class="hero-subtitle animate-on-scroll">
+          Passionate about <span class="highlight">Programming</span>, <span class="highlight">Web Development</span> & <span class="highlight">Problem Solving</span>.
+        </p>
+
+        <p class="hero-description animate-on-scroll">
+          Currently focusing on mastering <strong>C++</strong>, <strong>DSA</strong>, <strong>HTML & CSS</strong>, <strong>JavaScript</strong>, and <strong>Backend Development</strong> to create impactful, high-performance software.
+        </p>
+
+        <div class="hero-cta animate-on-scroll">
+          <a href="#projects" class="btn btn-primary">
+            Explore Projects <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <button class="btn btn-secondary modal-trigger" data-target="resume-modal">
+            <i class="fa-solid fa-file-pdf"></i> Resume
+          </button>
+          <a href="#contact" class="btn btn-ghost">
+            Contact Me
+          </a>
+        </div>
+
+        <div class="hero-socials animate-on-scroll">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub Profile">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:placeholder@example.com" class="social-link" aria-label="Send Email">
+            <i class="fa-regular fa-envelope"></i>
+          </a>
+          <a href="https://codeforces.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Coding Profile">
+            <i class="fa-solid fa-code"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-on-scroll">
+        <div class="code-card">
+          <div class="code-card-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="code-title">tarun.cpp</span>
+          </div>
+          <pre class="code-body"><code><span class="code-keyword">#include</span> <span class="code-string">&lt;iostream&gt;</span>
+<span class="code-keyword">#include</span> <span class="code-string">&lt;string&gt;</span>
+
+<span class="code-keyword">class</span> <span class="code-class">Developer</span> {
+<span class="code-keyword">public</span>:
+    std::string name = <span class="code-string">"Tarun Jadon"</span>;
+    std::string status = <span class="code-string">"3rd Sem B.Tech CSE"</span>;
+    std::string focus = <span class="code-string">"C++ | DSA | Web & Backend"</span>;
+    
+    <span class="code-keyword">void</span> <span class="code-func">buildFuture</span>() {
+        std::cout &lt;&lt; <span class="code-string">"Building real-world projects!\n"</span>;
+    }
+};
+
+<span class="code-keyword">int</span> <span class="code-func">main</span>() {
+    <span class="code-class">Developer</span> tarun;
+    tarun.<span class="code-func">buildFuture</span>();
+    <span class="code-keyword">return</span> <span class="code-number">0</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title"><i class="fa-regular fa-user title-icon"></i> About Me</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card glass-card animate-on-scroll">
+            <h3 class="about-card-title"><i class="fa-solid fa-graduation-cap"></i> Academic Profile</h3>
+            <p>
+              I am a dedicated <strong>3rd-semester B.Tech Computer Science student</strong> with a core passion for building scalable web applications and developing robust algorithmic solutions.
+            </p>
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label">Degree:</span>
+                <span class="info-value">B.Tech in Computer Science & Engineering</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Current Year:</span>
+                <span class="info-value">2nd Year (3rd Semester)</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Institution:</span>
+                <span class="info-value">[Your College / University Name]</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Location:</span>
+                <span class="info-value">[City, Country]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card glass-card animate-on-scroll">
+            <h3 class="about-card-title"><i class="fa-solid fa-laptop-code"></i> Technical Focus</h3>
+            <p>
+              My learning journey blends strong theoretical foundations with hands-on development. I regularly solve problems using <strong>C++ and Data Structures & Algorithms</strong> while building responsive frontends and backend services.
+            </p>
+            <ul class="focus-list">
+              <li><i class="fa-solid fa-circle-check"></i> <strong>C++ & OOP:</strong> Designing structured modular systems and object-oriented architectures.</li>
+              <li><i class="fa-solid fa-circle-check"></i> <strong>DSA:</strong> Optimizing code efficiency and mastering core data structures.</li>
+              <li><i class="fa-solid fa-circle-check"></i> <strong>Web Development:</strong> Crafting responsive, accessible UIs using modern HTML, CSS & JavaScript.</li>
+              <li><i class="fa-solid fa-circle-check"></i> <strong>Backend Fundamentals:</strong> Exploring server-side concepts, REST APIs, and database basics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Goals Section -->
+    <section id="goals" class="section alt-bg">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title"><i class="fa-solid fa-bullseye title-icon"></i> Career Goal & Roadmap</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <p class="section-subtitle animate-on-scroll">
+          My primary objective is to become a highly skilled software developer, gain practical industry experience through internships, build impactful real-world projects, and excel in engineering placements.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-icon"><i class="fa-solid fa-code"></i></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-step">Step 1</span>
+              <h3>Master Core Fundamentals</h3>
+              <p>Strengthen mastery in Data Structures, Algorithms, Computer Networks, and Object-Oriented Programming using C++ and JavaScript.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-step">Step 2</span>
+              <h3>Build Real-World Projects</h3>
+              <p>Develop end-to-end full-stack web applications, algorithmic utilities (like error-checking tools), and interactive web interfaces.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-step">Step 3</span>
+              <h3>Gain Industry Internships</h3>
+              <p>Apply engineering principles in professional software environments through developer internships and collaborative open-source contributions.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-icon"><i class="fa-solid fa-rocket"></i></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-step">Step 4</span>
+              <h3>Prepare for Campus Placements</h3>
+              <p>Achieve competitive coding readiness, system design fundamentals, and technical interview success for top technology firms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title"><i class="fa-solid fa-layer-group title-icon"></i> Skills & Expertise</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- C++ -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper cpp-glow">
+              <i class="fa-solid fa-terminal"></i>
+            </div>
+            <div class="skill-info">
+              <h3>C++</h3>
+              <p>Core programming language for problem solving, memory management, and competitive logic.</p>
+            </div>
+          </div>
+
+          <!-- DSA -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper dsa-glow">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Data Structures & Algorithms</h3>
+              <p>Arrays, Linked Lists, Stacks, Queues, Trees, Recursion, Searching, and Sorting algorithms.</p>
+            </div>
+          </div>
+
+          <!-- OOP -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper oop-glow">
+              <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Object-Oriented Programming (OOP)</h3>
+              <p>Encapsulation, Inheritance, Polymorphism, Abstraction, and Modular Class Architecture.</p>
+            </div>
+          </div>
+
+          <!-- HTML -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper html-glow">
+              <i class="fa-brands fa-html5"></i>
+            </div>
+            <div class="skill-info">
+              <h3>HTML5</h3>
+              <p>Semantic markup, Web Accessibility (a11y), clean document structure, and modern standards.</p>
+            </div>
+          </div>
+
+          <!-- CSS -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper css-glow">
+              <i class="fa-brands fa-css3-alt"></i>
+            </div>
+            <div class="skill-info">
+              <h3>CSS3</h3>
+              <p>Flexbox, Grid, CSS Variables, Animations, Glassmorphism, and Responsive Media Queries.</p>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper js-glow">
+              <i class="fa-brands fa-square-js"></i>
+            </div>
+            <div class="skill-info">
+              <h3>JavaScript (ES6+)</h3>
+              <p>DOM Manipulation, Event Handling, Async Programming, Promises, Fetch API, and ES6 Syntax.</p>
+            </div>
+          </div>
+
+          <!-- Web Development -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper web-glow">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Web Development</h3>
+              <p>Building mobile-first responsive sites, interactive components, and clean UI/UX designs.</p>
+            </div>
+          </div>
+
+          <!-- Computer Networks -->
+          <div class="skill-card glass-card animate-on-scroll">
+            <div class="skill-icon-wrapper cn-glow">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Computer Networks</h3>
+              <p>OSI Model, TCP/IP Suite, HTTP/HTTPS protocols, Packet Switching, and Network Security basics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section alt-bg">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title"><i class="fa-solid fa-folder-open title-icon"></i> Featured Projects</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Project 1: Personal Portfolio Website -->
+          <article class="project-card glass-card animate-on-scroll">
+            <div class="project-banner bg-gradient-1">
+              <i class="fa-solid fa-address-card project-banner-icon"></i>
+              <span class="project-type-badge">Web Development</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Personal Portfolio Website</h3>
+              <p class="project-description">
+                A modern, responsive portfolio website built with HTML5, CSS3, and JavaScript featuring smooth scroll, glassmorphism cards, dark/light theme toggle, and interactive section reveals.
+              </p>
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Responsive</span>
+              </div>
+              <div class="project-actions">
+                <a href="#hero" class="btn btn-sm btn-primary"><i class="fa-solid fa-eye"></i> View Live</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Image Gallery -->
+          <article class="project-card glass-card animate-on-scroll">
+            <div class="project-banner bg-gradient-2">
+              <i class="fa-solid fa-images project-banner-icon"></i>
+              <span class="project-type-badge">Frontend App</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Interactive Image Gallery</h3>
+              <p class="project-description">
+                A clean responsive web image gallery featuring dynamic grid layout, category filtering, image lightbox modal, and smooth hover zoom effects.
+              </p>
+              <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS Grid</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Lightbox</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-primary modal-trigger" data-target="gallery-modal"><i class="fa-solid fa-play"></i> Preview Demo</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: C++ OOP Projects -->
+          <article class="project-card glass-card animate-on-scroll">
+            <div class="project-banner bg-gradient-3">
+              <i class="fa-solid fa-laptop-code project-banner-icon"></i>
+              <span class="project-type-badge">C++ / Systems</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">C++ OOP Projects</h3>
+              <p class="project-description">
+                A suite of console applications developed in C++ demonstrating object-oriented principles such as class encapsulation, inheritance hierarchies, runtime polymorphism, and file I/O operations.
+              </p>
+              <div class="project-tags">
+                <span class="tag">C++</span>
+                <span class="tag">OOP</span>
+                <span class="tag">Polymorphism</span>
+                <span class="tag">File Handling</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-primary modal-trigger" data-target="cpp-modal"><i class="fa-solid fa-code"></i> View Snippets</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fa-brands fa-github"></i> Code Repository</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Hamming Code / Error Detection -->
+          <article class="project-card glass-card animate-on-scroll">
+            <div class="project-banner bg-gradient-4">
+              <i class="fa-solid fa-network-wired project-banner-icon"></i>
+              <span class="project-type-badge">Algorithms / CN</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Hamming Code / Error Detection</h3>
+              <p class="project-description">
+                C++ algorithm implementation for error detection and correction in data transmission. Calculates parity bits, detects corrupted bits in transferred frames, and performs single-bit correction.
+              </p>
+              <div class="project-tags">
+                <span class="tag">C++</span>
+                <span class="tag">Computer Networks</span>
+                <span class="tag">Error Detection</span>
+                <span class="tag">Bitwise Algo</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-primary modal-trigger" data-target="hamming-modal"><i class="fa-solid fa-calculator"></i> View Logic</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fa-brands fa-github"></i> Code Repository</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title"><i class="fa-regular fa-paper-plane title-icon"></i> Get In Touch</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card glass-card animate-on-scroll">
+            <h3>Let's Connect & Collaborate</h3>
+            <p>
+              Whether you want to discuss potential internship opportunities, collaborate on projects, or simply say hello, feel free to reach out!
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fa-regular fa-envelope"></i></div>
+                <div>
+                  <h4>Email</h4>
+                  <p><a href="mailto:placeholder@example.com">tarun.jadon@example.com</a></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <h4>Location</h4>
+                  <p>[City, State, India]</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                  <h4>Status</h4>
+                  <p>3rd Semester B.Tech CSE Student</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-box">
+              <h4>Social Profiles</h4>
+              <div class="social-links-row">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card glass-card animate-on-scroll">
+            <form id="contact-form" class="contact-form">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="Project Inquiry / Internship / Hello" required>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+
+              <div id="form-status" class="form-status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2026 <strong>Tarun Jadon</strong>. All rights reserved.</p>
+      <p class="footer-subtext">Built with HTML5, CSS3 & JavaScript • Modern Dark Layout</p>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+
+  <!-- Resume Modal -->
+  <div id="resume-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <button class="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-file-pdf modal-header-icon"></i>
+        <h2>Tarun Jadon - Resume Preview</h2>
+      </div>
+      <div class="modal-body">
+        <div class="resume-preview-box">
+          <h3>Tarun Jadon</h3>
+          <p class="resume-subtitle">3rd-Semester B.Tech Computer Science & Engineering Student</p>
+          <hr class="modal-divider">
+
+          <h4><i class="fa-solid fa-user-graduate"></i> Education</h4>
+          <p><strong>B.Tech in Computer Science & Engineering</strong> — 3rd Semester</p>
+          <p class="text-muted">[Your College/University Name], [City, Country]</p>
+
+          <h4><i class="fa-solid fa-laptop-code"></i> Technical Skills</h4>
+          <p><strong>Languages:</strong> C++, JavaScript, HTML5, CSS3</p>
+          <p><strong>Core CS:</strong> Data Structures & Algorithms, OOP, Computer Networks</p>
+          <p><strong>Web & Backend:</strong> Web Development, REST APIs, DOM Manipulation</p>
+
+          <h4><i class="fa-solid fa-folder-open"></i> Projects</h4>
+          <ul>
+            <li><strong>Personal Portfolio Website:</strong> Responsive dark theme portfolio with smooth scroll and theme persistence.</li>
+            <li><strong>Image Gallery App:</strong> Dynamic frontend grid with category filtering and lightbox modal.</li>
+            <li><strong>C++ OOP Applications:</strong> Modular C++ console projects implementing OOP pillars.</li>
+            <li><strong>Hamming Code Error Detection:</strong> Algorithmic bit-checking & error correction engine in C++.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="#" class="btn btn-primary" id="download-resume-btn">
+          <i class="fa-solid fa-download"></i> Download Resume (PDF Placeholder)
+        </a>
+        <button class="btn btn-secondary modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Demo Modal -->
+  <div id="gallery-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <button class="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-images modal-header-icon"></i>
+        <h2>Image Gallery Project Demo</h2>
+      </div>
+      <div class="modal-body">
+        <div class="interactive-demo-container">
+          <div class="gallery-filter-chips">
+            <button class="demo-chip active">All</button>
+            <button class="demo-chip">Nature</button>
+            <button class="demo-chip">Tech</button>
+            <button class="demo-chip">Architecture</button>
+          </div>
+          <div class="demo-gallery-grid">
+            <div class="demo-gallery-item bg-demo-1"><span><i class="fa-solid fa-code"></i> Tech 1</span></div>
+            <div class="demo-gallery-item bg-demo-2"><span><i class="fa-solid fa-mountain"></i> Nature 1</span></div>
+            <div class="demo-gallery-item bg-demo-3"><span><i class="fa-solid fa-city"></i> Architecture</span></div>
+            <div class="demo-gallery-item bg-demo-4"><span><i class="fa-solid fa-laptop"></i> Tech 2</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close-btn">Close Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- C++ OOP Modal -->
+  <div id="cpp-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <button class="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-terminal modal-header-icon"></i>
+        <h2>C++ OOP Projects Architecture</h2>
+      </div>
+      <div class="modal-body">
+        <pre class="code-body"><code><span class="code-keyword">class</span> <span class="code-class">StudentManagementSystem</span> {
+<span class="code-keyword">private</span>:
+    <span class="code-keyword">int</span> rollNo;
+    std::string studentName;
+    std::string course = <span class="code-string">"B.Tech CSE"</span>;
+<span class="code-keyword">public</span>:
+    <span class="code-func">StudentManagementSystem</span>(<span class="code-keyword">int</span> r, std::string n) 
+        : rollNo(r), studentName(n) {}
+    
+    <span class="code-keyword">void</span> <span class="code-func">displayRecord</span>() <span class="code-keyword">const</span> {
+        std::cout &lt;&lt; <span class="code-string">"Roll: "</span> &lt;&lt; rollNo &lt;&lt; <span class="code-string">" | Name: "</span> &lt;&lt; studentName &lt;&lt; std::endl;
+    }
+};</code></pre>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hamming Code Modal -->
+  <div id="hamming-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <button class="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-network-wired modal-header-icon"></i>
+        <h2>Hamming Code Error Correction Logic</h2>
+      </div>
+      <div class="modal-body">
+        <p><strong>Algorithm Logic:</strong></p>
+        <ol class="modal-list">
+          <li>Calculate required redundant parity bits <code>2<sup>r</sup> &ge; m + r + 1</code>.</li>
+          <li>Insert parity bits at powers of 2 positions (1, 2, 4, 8...).</li>
+          <li>Compute even/odd parity for data bit groups.</li>
+          <li>Locate error bit position via syndrome calculation and flip the corrupted bit.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JS Script -->
+  <script src="script.js"></script>
+</body>
+</html>
